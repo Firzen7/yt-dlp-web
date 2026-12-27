@@ -175,6 +175,7 @@ private fun buildYtDlpCommand(
     addCustomFilename(command, options.customFilename)
     addVideoArguments(command, options)
     addAudioArguments(command, options, slowAudioConversion)
+    command.addAll(youtubeCookieArguments(url.toString()))
     command.add(url.toString())
 
     return command

@@ -2,15 +2,31 @@ package net.firzen.web
 
 import net.firzen.web.network.isYoutubeUrl
 import net.firzen.web.network.normalizeYoutubeUrl
+import net.firzen.web.network.youtubeCookieArguments
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.io.File
 
 /**
  * Verifies detection of supported YouTube URL forms.
  */
 class YoutubeUrlTest {
+    /**
+     * Verifies that the configured cookie file is used only for YouTube URLs.
+     */
+    @Test
+    fun `cookie arguments are optional and scoped to YouTube`() {
+        val url = "https://youtu.be/QRmu99WDxik"
+        val path = "private directory/youtube-cookies.txt"
+
+        assertEquals(listOf("--cookies", File(path).absolutePath), youtubeCookieArguments(url, path))
+        assertTrue(youtubeCookieArguments(url, null).isEmpty())
+        assertTrue(youtubeCookieArguments(url, " ").isEmpty())
+        assertTrue(youtubeCookieArguments("https://youtube.com.example.org/video", path).isEmpty())
+    }
+
     /**
      * Verifies regular, shortened, mobile, music, and embedded YouTube URLs.
      */

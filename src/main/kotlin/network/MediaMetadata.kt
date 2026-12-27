@@ -218,9 +218,8 @@ private fun buildMediaFormatCommand(videoUrl: String): List<String> {
         "--js-runtimes", "${JS_RUNTIME_TYPE}:${JS_RUNTIME_PATH}",
         "--no-cache-dir",
         "--no-playlist",
-        "--print", MEDIA_FORMAT_TEMPLATE,
-        videoUrl
-    )
+        "--print", MEDIA_FORMAT_TEMPLATE
+    ) + youtubeCookieArguments(videoUrl) + videoUrl
 }
 
 /**

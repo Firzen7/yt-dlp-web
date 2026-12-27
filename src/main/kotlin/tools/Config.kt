@@ -41,6 +41,12 @@ val SESSION_DIRECTORY = try {
 val JS_RUNTIME_TYPE = conf[Key("fs.js_runtime_type", stringType)]
 // Filesystem path to the JavaScript runtime executable.
 val JS_RUNTIME_PATH = conf[Key("fs.js_runtime_path", stringType)]
+// Optional Netscape-format cookie file for YouTube requests.
+val YOUTUBE_COOKIES_PATH = try {
+    conf[Key("fs.youtube_cookies_path", stringType)].takeIf { it.isNotBlank() }
+} catch (_: Exception) {
+    null
+}
 // Maximum number of seconds a child process may run.
 val PROCESS_TIMEOUT = conf[Key("process.timeout", longType)]
 

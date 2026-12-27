@@ -86,6 +86,7 @@ fs.log_directory=./logs
 fs.session_directory=./sessions
 fs.js_runtime_type=node
 fs.js_runtime_path=/usr/bin/node
+fs.youtube_cookies_path=
 
 auth.users_file=./users.conf
 auth.login_session_length=2592000
@@ -102,10 +103,13 @@ process.timeout=1200
 | `fs.session_directory` | `FS_SESSION_DIRECTORY` | `./sessions` | Directory for server-side session files. Relative paths are resolved from the process working directory. |
 | `fs.js_runtime_type` | `FS_JS_RUNTIME_TYPE` | `node` | Runtime name passed to yt-dlp through `--js-runtimes`. |
 | `fs.js_runtime_path` | `FS_JS_RUNTIME_PATH` | `/usr/bin/node` | Executable path paired with `fs.js_runtime_type`. |
+| `fs.youtube_cookies_path` | `FS_YOUTUBE_COOKIES_PATH` | Blank (disabled) | Path to a Netscape-format cookie file for YouTube downloads and resolution lookups. Relative paths resolve from the application's working directory. |
 | `auth.users_file` | `AUTH_USERS_FILE` | `./users.conf` | Credential file used by the CLI and Web UI. Relative paths are resolved from the process working directory. |
 | `auth.login_session_length` | `AUTH_LOGIN_SESSION_LENGTH` | `2592000` | Lifetime of an authenticated browser session in seconds. The default is 30 days. |
 | `auth.minimum_password_entropy` | `AUTH_MINIMUM_PASSWORD_ENTROPY` | `45` | Minimum estimated entropy accepted for a new password. Must be positive. |
 | `process.timeout` | `PROCESS_TIMEOUT` | `1200` | Maximum child-process runtime in seconds. It is also used for the ffmpeg network timeout. |
+
+To use YouTube session cookies, set `fs.youtube_cookies_path` to the exported file and restart the server. Keep the file outside the repository and web root, with permissions `0600` and ownership by the server's OS user. YouTube requests that use this file share the exported account session.
 
 Example override:
 
